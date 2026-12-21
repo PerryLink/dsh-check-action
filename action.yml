@@ -18,7 +18,7 @@ inputs:
     required: false
     default: 'none'
   host-version:
-    description: 'Optional dsh version the host runs, used for the C-2 anchor (for the current line use 0.2.2-rc.3). When empty, C-2 is NA (compatibility not judged), not a pass. Forwarded as --host-version, or as --runtime-version when the pinned checker has no --host-version; ignored (with a log note) when the checker accepts neither.'
+    description: 'Optional dsh version the host runs, used for the C-2 anchor (for the current line use 0.3.0-rc.4). When empty, C-2 is NA (compatibility not judged), not a pass. Forwarded as --host-version, or as --runtime-version when the pinned checker has no --host-version; ignored (with a log note) when the checker accepts neither.'
     required: false
     default: ''
 outputs:
