@@ -38,7 +38,7 @@ jobs:
           path: .
           comment: true
           fail-on: none   # advisory by default
-          # host-version: 0.2.2-rc.3
+          # host-version: 0.4.1-alpha.1
 ```
 
 ## What it does
@@ -82,7 +82,7 @@ as `NA` (compatibility not judged). A wrong `engines.dsh` range therefore does
 **not** fail the run under the default configuration, and `fail-on: entry` does
 not catch it. Set `host-version` (or the `DSH_HOST_VERSION` environment
 variable) when you want compatibility judged; for the current line use
-`0.2.2-rc.3` (npm `next`; `latest` is still `0.2.2-rc.1`).
+`0.4.1-alpha.1` (or `0.4.0-rc.1` for the RC line).
 
 The pinned 1.6.12 checker has `--host-version`. The action probes the checker's `--help` and forwards `--host-version` when present, otherwise `--runtime-version` (the same anchor under an older name). If the checker accepts neither flag the input is ignored, a note is printed to the action log, and the checker's own host probe (or fallback anchor) applies.
 

@@ -27,7 +27,7 @@ function checkerScript() {
   const root = path.join(process.env.RUNNER_TEMP || '/tmp', 'dsh-standards-' + REF)
   const script = path.join(root, ...CHECKER_PATH)
   if (fs.existsSync(script)) return script
-  const dl = spawnSync('bash', ['-c', `curl -sSL --retry 3 https://codeload.github.com/PerryLink/dsh-standards/tar.gz/${REF} | tar xz -C "${path.dirname(root)}"`], { encoding: 'utf8', timeout: 180000 })
+  const dl = spawnSync('bash', ['-c', `curl -sSL --retry 3 https://codeload.github.com/PerryLink/dsh-standards/tar.gz/${REF} | tar xz -C "${path.dirname(root)}"`], { encoding: 'utf8', timeout: 180000, windowsHide: true })
   if (dl.status !== 0 || !fs.existsSync(script)) return null
   return script
 }
@@ -45,7 +45,7 @@ function hostVersionArgs(scriptPath) {
     // The npx fallback runs the same 1.6.12 CLI, which supports --host-version.
     return ['--host-version', hostVersion]
   }
-  const help = spawnSync(process.execPath, [scriptPath, '--help'], { encoding: 'utf8', timeout: 60000 })
+  const help = spawnSync(process.execPath, [scriptPath, '--help'], { encoding: 'utf8', timeout: 60000, windowsHide: true })
   const usage = `${help.stdout || ''}\n${help.stderr || ''}`
   if (usage.includes('--host-version')) return ['--host-version', hostVersion]
   if (usage.includes('--runtime-version')) return ['--runtime-version', hostVersion]
@@ -55,8 +55,8 @@ function hostVersionArgs(scriptPath) {
 
 const args = [target, '--scope', 'entry', '--entry-claim', 'static', '--format', 'json', ...hostVersionArgs(script)]
 const run = script
-  ? spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', timeout: 180000, maxBuffer: 16 * 1024 * 1024 })
-  : spawnSync('npx', ['-y', '-p', 'dsh-standards@1.6.12', 'dsh-standards', ...args], { encoding: 'utf8', timeout: 180000, maxBuffer: 16 * 1024 * 1024 })
+  ? spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', timeout: 180000, maxBuffer: 16 * 1024 * 1024, windowsHide: true })
+  : spawnSync('npx', ['-y', '-p', 'dsh-standards@1.6.12', 'dsh-standards', ...args], { encoding: 'utf8', timeout: 180000, maxBuffer: 16 * 1024 * 1024, windowsHide: true })
 let audit = null
 try { audit = JSON.parse(run.stdout) } catch { /* handled below */ }
 
